@@ -6,169 +6,138 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    height: 100vh;
-    width: 100%;
-    /* NEW COLORS: Off-white background with Deep Forest Green text */
-    background: #f9fbf7; 
-    color: #1b4332; 
+    background: #f9fbf7;
+    color: #1b4332;
     font-family: 'Birthstone', cursive;
-    font-size: x-large;
-    letter-spacing: 1px;
+    font-size: 22px;
+    line-height: 1.6;
 }
 
-img {
-    width: 100%;
-    display: block;
-}
-
+/* Layout */
 .container {
     display: flex;
-    width: 100%;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    padding: 4% 0;
+    padding: 50px 10%;
+    gap: 40px;
 }
 
 .header {
     flex-direction: column;
-    padding-top: 6%;
+    text-align: center;
 }
 
 .header h1 {
-    font-size: 3.5rem;
-    margin-top: 10px;
+    font-size: 3rem;
 }
 
+/* Navbar */
 .navbar {
-    justify-content: space-evenly;
     list-style: none;
-    padding: 20px 0;
+    justify-content: center;
+    gap: 30px;
 }
 
-.navbar li a {
-    position: relative;
-    color: #2d6a4f; /* Sage Green */
+.navbar a {
     text-decoration: none;
-    border-bottom: 2px dashed #b7e4c7;
-    padding-bottom: 2px;
-    z-index: 1;
-    cursor: pointer;
+    color: #2d6a4f;
 }
 
-/* Hover effect for Navbar Circles */
-.navbar li.circle-behind a::before, .navbar li.circle-behind a::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    height: 60px;
-    width: 60px;
-    background: transparent;
-    border: 2px solid #b7e4c7;
-    border-radius: 50%;
-    transform: translate(-50%, -50%) scale(0.75);
-    z-index: -1;
-    transition: all 0.5s;
-    opacity: 0;
-}
-
-.navbar li.circle-behind a:hover::before {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1.1);
-}
-
+/* Sections */
 .story, .Engagement {
-    width: 100%;
-    justify-content: space-evenly;
-    margin: auto;
-    padding: 5% 0;
+    display: flex;
 }
 
-/* Specific Section Colors */
 .Engagement {
-    background: #ecf3ec; /* Very light Mint/Off-white */
+    background: #ecf3ec;
 }
 
-.story .img-container, .Engagement .img-container {
-    width: 40%;
+/* Images */
+.img-container {
+    width: 50%;
+}
+
+.img-container img {
+    width: 100%;
     border-radius: 20px;
-    padding: 12px;
-    /* Soft Greenish Shadow */
-    box-shadow: 15px 15px 30px #d1d9cf, -15px -15px 30px #ffffff;
-    background: #f9fbf7;
 }
 
-.story .text-container, .Engagement .text-container {
-    width: 45%;
+/* Text */
+.text-container {
+    width: 50%;
 }
 
-.story .text-container p {
-    line-height: 1.4;
-    text-align: justify;
-    margin: 4% 0;
+.story p {
+    margin-top: 15px;
 }
 
-/* Countdown Section */
+/* Countdown */
 .reminder-container {
     flex-direction: column;
-    background-image: linear-gradient(rgba(27, 67, 50, 0.7), rgba(27, 67, 50, 0.4)), 
-    url('https://images.unsplash.com/photo-1512180958517-a7e591660832?auto=format&fit=crop&w=1374&q=80');
-    background-position: center;
-    background-size: cover;
-    color: #f9fbf7;
-    padding: 8% 0;
-}
-
-.reminder {
-    justify-content: center;
-    gap: 20px;
-}
-
-.reminder div {
-    width: 120px;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 12px;
-    backdrop-filter: blur(8px);
-    padding: 20px;
-}
-
-.reminder div span {
-    font-size: 3rem;
-    font-weight: bold;
-}
-
-/* The Map Link styling */
-.map-link {
-    text-decoration: none;
-    color: #40916c; /* Bright Green */
-    transition: 0.3s ease;
-    display: inline-block;
-    margin-top: 10px;
-}
-
-.map-link h3 {
-    border: 1px solid #40916c;
-    padding: 5px 15px;
-    border-radius: 50px;
-}
-
-.map-link:hover h3 {
-    background: #40916c;
+    text-align: center;
+    background: #1b4332;
     color: white;
 }
 
-.text-wrapper {
+.reminder {
     display: flex;
-    justify-content: space-around;
-    margin-top: 30px;
+    gap: 20px;
+    margin-top: 20px;
 }
 
-.text-center {
-    text-align: center;
+.reminder div {
+    background: rgba(255,255,255,0.2);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Engagement details */
+.text-wrapper {
+    display: flex;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.map-link {
+    text-decoration: none;
+    color: #40916c;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .img-container,
+    .text-container {
+        width: 100%;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .text-wrapper {
+        flex-direction: column;
+    }
+
+    .reminder {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .reminder div {
+        width: 80px;
+        padding: 10px;
+    }
 }
